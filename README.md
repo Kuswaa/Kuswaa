@@ -1,20 +1,18 @@
 <h1 align="center">Hi, I'm Kuswa Tul Kaabah</h1>
 
-<h3 align="center">Software Engineer · Frontend · Backend · Full Stack · Apps</h3>
+<h3 align="center">Software Engineer · Full Stack · Apps · Design Systems · Package Tooling</h3>
 
 <p align="center">
-  <b>Design Systems & Package Tooling</b> · Bahawalpur, Pakistan
+  Bahawalpur, Pakistan
 </p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=Kuswaa&label=Profile%20views&color=0e75b6&style=flat" alt="profile views" />
 </p>
 
-- 💻 I build software across the stack: web frontends, backend services, and apps
+- 💻 I build software across the stack: web frontends, backend services, and android applications
 - 🎨 I work on **design systems** and **package management / monorepo tooling**
 - 🎓 Bachelor's in **Computer Science** (2023 – 2027, ongoing)
-- 📫 Reach me at **kuswatulkaaba@gmail.com**
-- 🤝 Find my experience on [LinkedIn](https://www.linkedin.com/in/kuswa-tul-kaabah)
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
