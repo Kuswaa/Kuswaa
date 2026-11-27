@@ -6,10 +6,6 @@
   Bahawalpur, Pakistan
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Kuswaa&label=Profile%20views&color=0e75b6&style=flat" alt="profile views" />
-</p>
-
 - 💻 I build software across the stack: web frontends, backend services, and android applications
 - 🎨 I work on **design systems** and **package management / monorepo tooling**
 - 🎓 Bachelor's in **Computer Science** (2023 – 2027, ongoing)
@@ -48,11 +44,4 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" title="Git" width="40" height="40" />
   <img src="https://cdn.simpleicons.org/vercel/000000/ffffff" alt="Vercel" title="Vercel" width="40" height="40" />
   <img src="https://cdn.simpleicons.org/cloudinary/3448C5" alt="Cloudinary" title="Cloudinary" width="40" height="40" />
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=Kuswaa&theme=github-dark-blue&hide_border=true" />
-    <img src="https://streak-stats.demolab.com?user=Kuswaa&hide_border=true" alt="GitHub streak stats" />
-  </picture>
 </p>
