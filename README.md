@@ -10,6 +10,16 @@
 - 🎨 I work on **design systems** and **package management / monorepo tooling**
 - 🎓 Bachelor's in **Computer Science** (2023 – 2027, ongoing)
 
+<h3 align="left">Featured Project:</h3>
+
+**[🏰 clash-timers](https://github.com/Kuswaa/clash-timers)**: Android home screen widget for Clash of Clans builder, lab and pet timers. Works offline, with no internet permission. Unofficial fan project.
+
+[![Stars](https://img.shields.io/github/stars/Kuswaa/clash-timers?style=flat&logo=github&label=Stars)](https://github.com/Kuswaa/clash-timers/stargazers)
+[![Forks](https://img.shields.io/github/forks/Kuswaa/clash-timers?style=flat&logo=github&label=Forks)](https://github.com/Kuswaa/clash-timers/forks)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-34A853?style=flat&logo=android&logoColor=white)
+![License](https://img.shields.io/github/license/Kuswaa/clash-timers?style=flat)
+
 <h3 align="left">Connect with me:</h3>
 <p align="left">
   <a href="mailto:kuswatulkaaba@gmail.com" title="Email"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="gmail" height="32" width="32" /></a>&nbsp;&nbsp;
