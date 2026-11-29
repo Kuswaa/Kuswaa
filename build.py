@@ -2,14 +2,13 @@
 
 Run locally:  python build.py
 In CI:        runs daily via .github/workflows/build.yml and refreshes live stats.
-Stdlib only, no dependencies. Contact details live in contact.json.
+Stdlib only, no dependencies.
 """
 import base64
 import json
-import re
 import os
+import re
 import urllib.request
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -17,55 +16,28 @@ ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets"
 USER = "Kuswaa"
 FEATURED = "clash-timers"
-JOINED = date(2024, 9, 19)  # GitHub account created
-
-# ---------------------------------------------------------------- content
-INFO = [
-    ("OS", "Windows, Android"),
-    ("Uptime", "{uptime}"),
-    ("Host", "Bahawalpur, Pakistan"),
-    ("Kernel", "Software Engineer"),
-    ("IDE", "VS Code, Android Studio"),
-    None,
-    ("Languages", "TypeScript, JavaScript, Kotlin, Python, C++"),
-    ("Markup", "HTML, CSS, JSON, YAML"),
-    None,
-    ("Frameworks.Web", "Angular, React, Next.js, Tailwind"),
-    ("Frameworks.Backend", "Node.js, Express, NestJS"),
-    ("Frameworks.Mobile", "Android, Flutter, React Native"),
-    ("Data", "PostgreSQL, MongoDB, Firebase"),
-    ("Tooling", "pnpm, Turborepo, Nx, Storybook, Docker"),
-    None,
-    ("Focus", "Design Systems, Monorepo Tooling"),
-    ("Education", "BS Computer Science (2023 - 2027)"),
-]
-CONTACT = [tuple(c) for c in json.loads((ROOT / "contact.json").read_text())["contact"]]
 
 THEMES = {
     "dark": dict(
         panel="#161b22", border="#30363d", bar="#1c2128",
-        text="#c9d1d9", art="#b1bac4", key="#d2a8ff", value="#a5d6ff",
-        head="#7ee787", dots="#484f58", accent="#ffa657",
+        text="#e6edf3", muted="#9198a1", faint="#6e7681", key="#d2a8ff", value="#a5d6ff",
+        head="#7ee787", accent="#ffa657", lang="#a97bff",
+        topic_bg="#152238", topic_line="#1f4280", topic_fg="#58a6ff",
         lights=("#ff5f57", "#febc2e", "#28c840"),
     ),
     "light": dict(
-        panel="#f6f8fa", border="#d0d7de", bar="#eaeef2",
-        text="#24292f", art="#424a53", key="#8250df", value="#0a3069",
-        head="#1a7f37", dots="#afb8c1", accent="#bc4c00",
+        panel="#ffffff", border="#d0d7de", bar="#f6f8fa",
+        text="#1f2328", muted="#59636e", faint="#818b98", key="#8250df", value="#0a3069",
+        head="#1a7f37", accent="#bc4c00", lang="#8250df",
+        topic_bg="#ddf4ff", topic_line="#b6e3ff", topic_fg="#0969da",
         lights=("#ff5f57", "#febc2e", "#28c840"),
     ),
 }
 
-# ---------------------------------------------------------------- layout
 FONT = "ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace"
-CHAR = 8.8          # info text advance at 14.5px
-LINE = 20
-ART_SIZE, ART_CHAR, ART_LINE = 10, 6.0, 12.0
 WIDTH = 985
-PAD = 24
-BAR = 34
-INFO_X = 412
-INFO_COLS = 62      # characters per info line
+PAD = 36
+BAR = 36
 
 
 # ---------------------------------------------------------------- stats
@@ -81,32 +53,16 @@ def gh(path):
 
 
 def stats():
-    s = {"followers": 5, "stars": 56, "forks": 12, "license": "MIT",
-         "topics": ["android", "kotlin", "widget"]}
+    s = {"stars": 56, "forks": 12, "license": "MIT",
+         "topics": ["android", "clash-of-clans", "kotlin", "widget"]}
     try:
-        u = gh(f"/users/{USER}")
         r = gh(f"/repos/{USER}/{FEATURED}")
-        s.update(followers=u["followers"], stars=r["stargazers_count"],
-                 forks=r["forks_count"], topics=r.get("topics") or s["topics"],
+        s.update(stars=r["stargazers_count"], forks=r["forks_count"],
+                 topics=r.get("topics") or s["topics"],
                  license=(r.get("license") or {}).get("spdx_id") or s["license"])
     except Exception as e:  # keep last-known values if the API is unreachable
         print("stats fallback:", e)
     return s
-
-
-def uptime(today=None):
-    today = today or date.today()
-    y = today.year - JOINED.year
-    m = today.month - JOINED.month
-    d = today.day - JOINED.day
-    if d < 0:
-        m -= 1
-        d += (date(today.year, today.month, 1) - date.resolution).day
-    if m < 0:
-        y -= 1
-        m += 12
-    p = lambda n, w: f"{n} {w}{'' if n == 1 else 's'}"
-    return f"{p(y, 'year')}, {p(m, 'month')}, {p(d, 'day')}"
 
 
 # ---------------------------------------------------------------- svg helpers
@@ -114,136 +70,124 @@ def t(s):
     return escape(s, quote=False)
 
 
-def row(x, y, inner, cols=INFO_COLS, cls=""):
-    c = f' class="{cls}"' if cls else ""
-    return f'<text x="{x}" y="{y:.0f}" textLength="{cols * CHAR:.0f}" lengthAdjust="spacing"{c}>{inner}</text>'
-
-
-def leader_line(x, y, key, value, cols=INFO_COLS):
-    """'. key: ........ value', padded to exactly `cols` characters."""
-    dots = cols - 2 - len(key) - 3 - len(value)
-    if dots < 2:
-        raise ValueError(f"line too long for {cols} cols: {key}: {value}")
-    keys = '<tspan class="dot">.</tspan>'.join(f'<tspan class="key">{t(k)}</tspan>' for k in key.split("."))
-    return row(x, y, f'<tspan class="dot">. </tspan>{keys}<tspan class="dot">: {"." * dots} </tspan>'
-                     f'<tspan class="value">{t(value)}</tspan>', cols)
-
-
-def heading(x, y, label, cols=INFO_COLS):
-    return row(x, y, f'<tspan class="head">{t(label)}</tspan> <tspan class="dot">{"—" * (cols - len(label) - 1)}</tspan>', cols)
-
-
-def frame(theme, w, h, title):
+def frame(theme, w, h, title=""):
     c = THEMES[theme]
     l1, l2, l3 = c["lights"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}" font-size="14.5">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}" font-size="15">
 <style>
 text {{ fill: {c["text"]}; white-space: pre; }}
+.muted {{ fill: {c["muted"]}; }}
+.faint {{ fill: {c["faint"]}; }}
 .key {{ fill: {c["key"]}; }}
 .value {{ fill: {c["value"]}; }}
 .head {{ fill: {c["head"]}; font-weight: 700; }}
-.dot {{ fill: {c["dots"]}; }}
 .accent {{ fill: {c["accent"]}; }}
-.lang {{ fill: #a97bff; }}
-.art {{ fill: {c["art"]}; font-size: {ART_SIZE}px; }}
-.title {{ fill: {c["dots"]}; font-size: 13px; }}
+.lang {{ fill: {c["lang"]}; }}
+.topic {{ fill: {c["topic_fg"]}; }}
+.label {{ fill: {c["muted"]}; font-size: 12px; letter-spacing: 2px; }}
 </style>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{c["panel"]}" stroke="{c["border"]}"/>
 <path d="M0.5 {BAR} V12.5 a12 12 0 0 1 12 -12 H{w - 12.5} a12 12 0 0 1 12 12 V{BAR} Z" fill="{c["bar"]}" stroke="{c["border"]}"/>
 <circle cx="22" cy="{BAR / 2}" r="6" fill="{l1}"/><circle cx="42" cy="{BAR / 2}" r="6" fill="{l2}"/><circle cx="62" cy="{BAR / 2}" r="6" fill="{l3}"/>
-<text x="{w / 2}" y="{BAR / 2 + 4.5}" text-anchor="middle" class="title">{t(title)}</text>
 '''
 
 
+def pill(x, y, label, theme, kind="plain", icon=""):
+    """Rounded tag. kind: 'topic' (blue, GitHub-style), 'lang' (dot), 'plain'. Returns (svg, width)."""
+    c = THEMES[theme]
+    size, cw, hgt = 13, 7.8, 28
+    text = (f"{icon} " if icon else "") + label
+    text_w = len(text) * cw
+    w = text_w + 28
+    if kind == "topic":
+        bg, line, inner = c["topic_bg"], c["topic_line"], f'<tspan class="topic">{t(label)}</tspan>'
+    else:
+        ic = f'<tspan class="{"lang" if kind == "lang" else "muted"}">{t(icon)} </tspan>' if icon else ""
+        bg, line, inner = c["bar"], c["border"], f'{ic}<tspan class="muted">{t(label)}</tspan>'
+    svg = (f'<rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="{hgt}" rx="{hgt / 2}" fill="{bg}" stroke="{line}"/>'
+           f'<text x="{x + 14:.0f}" y="{y + 18.5}" font-size="{size}" textLength="{text_w:.0f}" lengthAdjust="spacing">{inner}</text>')
+    return svg, w
+
+
 # ---------------------------------------------------------------- cards
-def hero(theme, s):
-    art = (ROOT / f"art_{theme}.txt").read_text().rstrip("\n").split("\n")
-    info_lines = 1 + len(INFO) + 2 + len(CONTACT) + 2 + 1
-    body_h = max(len(art) * ART_LINE, info_lines * LINE)
-    h = int(BAR + PAD + body_h + PAD)
-    out = [frame(theme, WIDTH, h, "kuswa@github: ~/profile")]
+ABOUT = [
+    [("I build software across the stack: ", ""), ("web frontends", "key"), (", ", ""),
+     ("backend services", "key"), (" and ", ""), ("Android apps", "key")],
+    [("I work on ", ""), ("design systems", "key"), (" and ", ""),
+     ("package management / monorepo tooling", "key")],
+    [("Bachelor's in ", ""), ("Computer Science", "key"), ("  (2023 - 2027, ongoing)", "muted")],
+]
 
-    ay = BAR + PAD + (body_h - len(art) * ART_LINE) / 2 + ART_SIZE
-    for i, line in enumerate(art):
-        if line.strip():
-            out.append(f'<text x="{PAD}" y="{ay + i * ART_LINE:.1f}" class="art" '
-                       f'textLength="{len(line) * ART_CHAR:.1f}" lengthAdjust="spacingAndGlyphs">{t(line)}</text>')
 
-    x, y = INFO_X, BAR + PAD + 14
-    out.append(row(x, y, f'<tspan class="head">kuswa</tspan><tspan class="dot">@</tspan><tspan class="head">tulkaabah</tspan>'
-                         f' <tspan class="dot">{"—" * (INFO_COLS - 16)}</tspan>'))
-    for item in INFO:
-        y += LINE
-        if item:
-            k, v = item
-            out.append(leader_line(x, y, k, v.format(uptime=uptime())))
-    y += LINE * 2
-    out.append(heading(x, y, "- Contact"))
-    for k, v in CONTACT:
-        y += LINE
-        out.append(leader_line(x, y, k, v))
-    y += LINE * 2
-    out.append(heading(x, y, "- GitHub Stats"))
-    y += LINE
-    sep = '<tspan class="dot"> | </tspan>'
-    kv = lambda k, v: f'<tspan class="key">{k}</tspan><tspan class="dot">: </tspan><tspan class="value">{v}</tspan>'
-    out.append(row(x, y, '<tspan class="dot">. </tspan>' + sep.join([
-        kv("Stars", f"{s['stars']:,}"), kv("Forks", f"{s['forks']:,}"),
-        kv("Followers", f"{s['followers']:,}"), kv("Updated", f"{date.today():%b %d}")])))
+def about(theme):
+    c = THEMES[theme]
+    h = 304
+    out = [frame(theme, WIDTH, h, "kuswa@github: ~/about")]
+    x, y = PAD, BAR + 46
+    out.append(f'<text x="{x}" y="{y}" class="label">HELLO, I\'M</text>')
+    y += 42
+    out.append(f'<text x="{x}" y="{y}" font-size="34" font-weight="700">Kuswa Tul Kaabah</text>')
+    y += 32
+    roles = ["Software Engineer", "Full Stack", "Apps", "Design Systems", "Package Tooling"]
+    sep = '<tspan class="faint">  /  </tspan>'
+    out.append(f'<text x="{x}" y="{y}" font-size="15"><tspan class="head">{roles[0]}</tspan>{sep}'
+               + sep.join(f'<tspan class="value">{r}</tspan>' for r in roles[1:]) + '</text>')
+    y += 24
+    out.append(f'<line x1="{x}" y1="{y}" x2="{WIDTH - PAD}" y2="{y}" stroke="{c["border"]}"/>')
+    y += 8
+    for parts in ABOUT:
+        y += 28
+        spans = "".join(f'<tspan class="{cls}">{t(s)}</tspan>' if cls else t(s) for s, cls in parts)
+        out.append(f'<text x="{x}" y="{y}"><tspan class="accent">&#x203A; </tspan>{spans}</text>')
+    out.append(f'<text x="{WIDTH - PAD}" y="{BAR + 46}" text-anchor="end" class="muted" font-size="13">'
+               f'<tspan class="accent">&#x2316;</tspan> Bahawalpur, Pakistan</text>')
     out.append("</svg>\n")
     return "\n".join(out)
-
-
-def chip(x, y, label, theme, icon="", icon_cls="accent", size=13):
-    """Rounded pill with optional coloured icon; returns (svg, width)."""
-    c = THEMES[theme]
-    cw = size * 0.6
-    text_w = (len(icon) + (1 if icon else 0) + len(label)) * cw
-    w = text_w + 22
-    ic = f'<tspan class="{icon_cls}">{t(icon)} </tspan>' if icon else ""
-    svg = (f'<rect x="{x}" y="{y}" width="{w:.0f}" height="26" rx="13" fill="{c["bar"]}" stroke="{c["border"]}"/>'
-           f'<text x="{x + 11}" y="{y + 17.5}" font-size="{size}" textLength="{text_w:.0f}" lengthAdjust="spacing">{ic}{t(label)}</text>')
-    return svg, w
 
 
 def featured(theme, s):
     c = THEMES[theme]
-    h = 240
+    h = 262
     out = [frame(theme, WIDTH, h, f"kuswa@github: ~/{FEATURED}")]
-    x = PAD + 4
-    y = BAR + 44
-    out.append(f'<text x="{x}" y="{y}" class="dot" font-size="12" letter-spacing="2">FEATURED PROJECT</text>')
+    split = WIDTH - 250                      # divider position
+    x, y = PAD, BAR + 46
+    out.append(f'<text x="{x}" y="{y}" class="label">FEATURED PROJECT</text>')
+    y += 40
+    out.append(f'<text x="{x}" y="{y}" font-size="28" font-weight="700" class="head">{FEATURED}</text>')
+    px = x + len(FEATURED) * 28 * 0.6 + 16
+    out.append(f'<rect x="{px:.0f}" y="{y - 19}" width="60" height="22" rx="11" fill="none" stroke="{c["border"]}"/>'
+               f'<text x="{px + 30:.0f}" y="{y - 3.5}" font-size="12" text-anchor="middle" class="muted">Public</text>')
     y += 34
-    out.append(f'<text x="{x}" y="{y}" font-size="26" font-weight="700" class="head">{FEATURED}</text>')
-    pill_x = x + len(FEATURED) * 26 * 0.6 + 14
-    out.append(f'<rect x="{pill_x:.0f}" y="{y - 18}" width="58" height="22" rx="11" fill="none" stroke="{c["border"]}"/>'
-               f'<text x="{pill_x + 29:.0f}" y="{y - 3}" font-size="12" text-anchor="middle" class="dot">Public</text>')
-    y += 30
-    out.append(f'<text x="{x}" y="{y}" class="value">Android home screen widget for Clash of Clans builder, lab and pet timers.</text>')
-    y += 22
-    out.append(f'<text x="{x}" y="{y}" class="dot">Works offline <tspan class="accent">·</tspan> No internet permission '
-               f'<tspan class="accent">·</tspan> Unofficial fan project</text>')
+    out.append(f'<text x="{x}" y="{y}">Android home screen widget for Clash of Clans builder, lab and pet timers.</text>')
+    y += 24
+    dot = '<tspan class="faint">  ·  </tspan>'
+    out.append(f'<text x="{x}" y="{y}" class="muted" font-size="14">Works offline{dot}No internet permission{dot}Unofficial fan project</text>')
     y += 26
     cx = x
-    for args in [("Kotlin", "●", "lang"), (s["license"] + " License", "⚖", "key")] + [(tp, "#", "key") for tp in s["topics"]]:
-        svg, w = chip(cx, y, args[0], theme, args[1], args[2])
+    tags = [("Kotlin", "lang", "●"), (f'{s["license"]} License', "plain", "⚖")] + [(tp, "topic", "") for tp in s["topics"]]
+    for label, kind, icon in tags:
+        svg, w = pill(cx, y, label, theme, kind, icon)
+        if cx + w > split - 24:
+            break
         out.append(svg)
-        cx += w + 8
+        cx += w + 10
 
-    # stat block on the right
-    rx = WIDTH - PAD - 236
-    out.append(f'<line x1="{rx - 24}" y1="{BAR + 26}" x2="{rx - 24}" y2="{h - 26}" stroke="{c["border"]}"/>')
-    for i, (icon, num, label) in enumerate([("★", s["stars"], "stars"), ("⑂", s["forks"], "forks")]):
-        bx = rx + i * 112
-        out.append(f'<text x="{bx}" y="{BAR + 104}" font-size="40" font-weight="700" class="value">{num:,}</text>')
-        out.append(f'<text x="{bx}" y="{BAR + 132}" font-size="14"><tspan class="accent">{icon}</tspan>'
-                   f'<tspan class="dot"> {label}</tspan></text>')
-    out.append(f'<text x="{rx}" y="{h - 34}" font-size="12.5" class="dot">→ open on GitHub</text>')
+    # stats column, centred in the area right of the divider
+    top, bottom = BAR + 24, h - 24
+    out.append(f'<line x1="{split}" y1="{top}" x2="{split}" y2="{bottom}" stroke="{c["border"]}"/>')
+    col_l, col_r = split, WIDTH
+    centres = [col_l + (col_r - col_l) * f for f in (0.30, 0.70)]
+    mid = (top + bottom) / 2
+    for cxs, (icon, num, label) in zip(centres, [("★", s["stars"], "stars"), ("⑂", s["forks"], "forks")]):
+        out.append(f'<text x="{cxs:.0f}" y="{mid + 2}" font-size="40" font-weight="700" text-anchor="middle" class="value">{num:,}</text>')
+        out.append(f'<text x="{cxs:.0f}" y="{mid + 28}" font-size="13" text-anchor="middle"><tspan class="accent">{icon}</tspan>'
+                   f'<tspan class="muted"> {label}</tspan></text>')
+    out.append(f'<text x="{(col_l + col_r) / 2:.0f}" y="{bottom - 10}" font-size="12.5" text-anchor="middle" class="faint">open on GitHub &#x2192;</text>')
     out.append("</svg>\n")
     return "\n".join(out)
 
 
-STACK = [  # (label, icon file, recolour-for-theme)
+STACK = [
     ("TypeScript", "typescript-original"), ("JavaScript", "javascript-original"),
     ("Kotlin", "kotlin-original"), ("Python", "python-original"), ("C++", "cplusplus-original"),
     ("HTML", "html5-original"), ("CSS", "css3-original"), ("Angular", "angular-original"),
@@ -256,8 +200,6 @@ STACK = [  # (label, icon file, recolour-for-theme)
     ("Vercel", "si-vercel"), ("Cloudinary", "si-cloudinary"),
 ]
 SI_COLOURS = {"si-cloudinary": "#3448C5"}  # other simple-icons follow the theme text colour
-
-
 ICON_SRC = {
     "devicon": "https://raw.githubusercontent.com/devicons/devicon/master/icons/{d}/{n}.svg",
     "si": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/{n}.svg",
@@ -268,10 +210,8 @@ def load_icon(name):
     """Read icons/<name>.svg, downloading it once from devicon / simple-icons if missing."""
     path = ROOT / "icons" / f"{name}.svg"
     if not path.exists():
-        if name.startswith("si-"):
-            url = ICON_SRC["si"].format(n=name[3:])
-        else:
-            url = ICON_SRC["devicon"].format(d=name.split("-")[0], n=name)
+        url = (ICON_SRC["si"].format(n=name[3:]) if name.startswith("si-")
+               else ICON_SRC["devicon"].format(d=name.split("-")[0], n=name))
         path.parent.mkdir(exist_ok=True)
         with urllib.request.urlopen(url, timeout=20) as r:
             path.write_bytes(r.read())
@@ -290,17 +230,16 @@ def icon_uri(name, theme):
 def stack(theme):
     per_row, cell, size = 14, 68, 34
     rows = -(-len(STACK) // per_row)
-    h = BAR + 30 + 22 + rows * 76 + 14
+    h = BAR + 30 + 22 + rows * 78 + 18
     out = [frame(theme, WIDTH, h, "kuswa@github: ~/stack")]
-    out.append(f'<text x="{PAD + 4}" y="{BAR + 34}" class="dot" font-size="12" letter-spacing="2">LANGUAGES &amp; TOOLS</text>')
-    grid_w = per_row * cell
-    x0 = (WIDTH - grid_w) / 2
+    out.append(f'<text x="{PAD}" y="{BAR + 36}" class="label">LANGUAGES &amp; TOOLS</text>')
+    x0 = (WIDTH - per_row * cell) / 2
     for i, (label, name) in enumerate(STACK):
         r, col = divmod(i, per_row)
         cx = x0 + col * cell + cell / 2
-        y = BAR + 52 + r * 76
+        y = BAR + 56 + r * 78
         out.append(f'<image x="{cx - size / 2:.1f}" y="{y}" width="{size}" height="{size}" href="{icon_uri(name, theme)}"/>')
-        out.append(f'<text x="{cx:.1f}" y="{y + size + 18}" font-size="10.5" text-anchor="middle" class="dot">{t(label)}</text>')
+        out.append(f'<text x="{cx:.1f}" y="{y + size + 19}" font-size="11" text-anchor="middle" class="muted">{t(label)}</text>')
     out.append("</svg>\n")
     return "\n".join(out)
 
@@ -309,7 +248,7 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     s = stats()
     for theme in THEMES:
-        (ASSETS / f"hero-{theme}.svg").write_text(hero(theme, s), encoding="utf-8")
+        (ASSETS / f"about-{theme}.svg").write_text(about(theme), encoding="utf-8")
         (ASSETS / f"stack-{theme}.svg").write_text(stack(theme), encoding="utf-8")
         (ASSETS / f"featured-{theme}.svg").write_text(featured(theme, s), encoding="utf-8")
     print("built", sorted(p.name for p in ASSETS.glob("*.svg")), s)
