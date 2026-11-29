@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="304" viewBox="0 0 985 304" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace" font-size="15">
+<style>
+text { fill: #e6edf3; white-space: pre; }
+.muted { fill: #9198a1; }
+.faint { fill: #6e7681; }
+.key { fill: #d2a8ff; }
+.value { fill: #a5d6ff; }
+.head { fill: #7ee787; font-weight: 700; }
+.accent { fill: #ffa657; }
+.lang { fill: #a97bff; }
+.topic { fill: #58a6ff; }
+.label { fill: #9198a1; font-size: 12px; letter-spacing: 2px; }
+</style>
+<rect x="0.5" y="0.5" width="984" height="303" rx="12" fill="#161b22" stroke="#30363d"/>
+<path d="M0.5 36 V12.5 a12 12 0 0 1 12 -12 H972.5 a12 12 0 0 1 12 12 V36 Z" fill="#1c2128" stroke="#30363d"/>
+<circle cx="22" cy="18.0" r="6" fill="#ff5f57"/><circle cx="42" cy="18.0" r="6" fill="#febc2e"/><circle cx="62" cy="18.0" r="6" fill="#28c840"/>
+
+<text x="36" y="82" class="label">HELLO, I'M</text>
+<text x="36" y="124" font-size="34" font-weight="700">Kuswa Tul Kaabah</text>
+<text x="36" y="156" font-size="15"><tspan class="head">Software Engineer</tspan><tspan class="faint">  /  </tspan><tspan class="value">Full Stack</tspan><tspan class="faint">  /  </tspan><tspan class="value">Apps</tspan><tspan class="faint">  /  </tspan><tspan class="value">Design Systems</tspan><tspan class="faint">  /  </tspan><tspan class="value">Package Tooling</tspan></text>
+<line x1="36" y1="180" x2="949" y2="180" stroke="#30363d"/>
+<text x="36" y="216"><tspan class="accent">&#x203A; </tspan>I build software across the stack: <tspan class="key">web frontends</tspan>, <tspan class="key">backend services</tspan> and <tspan class="key">Android apps</tspan></text>
+<text x="36" y="244"><tspan class="accent">&#x203A; </tspan>I work on <tspan class="key">design systems</tspan> and <tspan class="key">package management / monorepo tooling</tspan></text>
+<text x="36" y="272"><tspan class="accent">&#x203A; </tspan>Bachelor's in <tspan class="key">Computer Science</tspan><tspan class="muted">  (2023 - 2027, ongoing)</tspan></text>
+<text x="949" y="82" text-anchor="end" class="muted" font-size="13"><tspan class="accent">&#x2316;</tspan> Bahawalpur, Pakistan</text>
+</svg>
