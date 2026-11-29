@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="240" viewBox="0 0 985 240" font-family="ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace" font-size="14.5">
+<style>
+text { fill: #24292f; white-space: pre; }
+.key { fill: #8250df; }
+.value { fill: #0a3069; }
+.head { fill: #1a7f37; font-weight: 700; }
+.dot { fill: #afb8c1; }
+.accent { fill: #bc4c00; }
+.lang { fill: #a97bff; }
+.art { fill: #424a53; font-size: 10px; }
+.title { fill: #afb8c1; font-size: 13px; }
+</style>
+<rect x="0.5" y="0.5" width="984" height="239" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<path d="M0.5 34 V12.5 a12 12 0 0 1 12 -12 H972.5 a12 12 0 0 1 12 12 V34 Z" fill="#eaeef2" stroke="#d0d7de"/>
+<circle cx="22" cy="17.0" r="6" fill="#ff5f57"/><circle cx="42" cy="17.0" r="6" fill="#febc2e"/><circle cx="62" cy="17.0" r="6" fill="#28c840"/>
+<text x="492.5" y="21.5" text-anchor="middle" class="title">kuswa@github: ~/clash-timers</text>
+
+<text x="28" y="78" class="dot" font-size="12" letter-spacing="2">FEATURED PROJECT</text>
+<text x="28" y="112" font-size="26" font-weight="700" class="head">clash-timers</text>
+<rect x="229" y="94" width="58" height="22" rx="11" fill="none" stroke="#d0d7de"/><text x="258" y="109" font-size="12" text-anchor="middle" class="dot">Public</text>
+<text x="28" y="142" class="value">Android home screen widget for Clash of Clans builder, lab and pet timers.</text>
+<text x="28" y="164" class="dot">Works offline <tspan class="accent">·</tspan> No internet permission <tspan class="accent">·</tspan> Unofficial fan project</text>
+<rect x="28" y="190" width="84" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="39" y="207.5" font-size="13" textLength="62" lengthAdjust="spacing"><tspan class="lang">● </tspan>Kotlin</text>
+<rect x="120.4" y="190" width="123" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="131.4" y="207.5" font-size="13" textLength="101" lengthAdjust="spacing"><tspan class="key">⚖ </tspan>MIT License</text>
+<rect x="251.79999999999998" y="190" width="92" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="262.79999999999995" y="207.5" font-size="13" textLength="70" lengthAdjust="spacing"><tspan class="key"># </tspan>android</text>
+<rect x="352.0" y="190" width="147" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="363.0" y="207.5" font-size="13" textLength="125" lengthAdjust="spacing"><tspan class="key"># </tspan>clash-of-clans</text>
+<rect x="506.8" y="190" width="84" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="517.8" y="207.5" font-size="13" textLength="62" lengthAdjust="spacing"><tspan class="key"># </tspan>kotlin</text>
+<rect x="599.2" y="190" width="84" height="26" rx="13" fill="#eaeef2" stroke="#d0d7de"/><text x="610.2" y="207.5" font-size="13" textLength="62" lengthAdjust="spacing"><tspan class="key"># </tspan>widget</text>
+<line x1="701" y1="60" x2="701" y2="214" stroke="#d0d7de"/>
+<text x="725" y="138" font-size="40" font-weight="700" class="value">56</text>
+<text x="725" y="166" font-size="14"><tspan class="accent">★</tspan><tspan class="dot"> stars</tspan></text>
+<text x="837" y="138" font-size="40" font-weight="700" class="value">12</text>
+<text x="837" y="166" font-size="14"><tspan class="accent">⑂</tspan><tspan class="dot"> forks</tspan></text>
+<text x="725" y="206" font-size="12.5" class="dot">→ open on GitHub</text>
+</svg>
