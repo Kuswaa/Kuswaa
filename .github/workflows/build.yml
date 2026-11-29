@@ -2,14 +2,12 @@ name: Build profile cards
 
 on:
   schedule:
-    - cron: "17 1 * * *"   # daily, refreshes uptime and stats
+    - cron: "17 1 * * *"   # daily, refreshes stats
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - build.py
-      - contact.json
-      - art_*.txt
 
 permissions:
   contents: write
