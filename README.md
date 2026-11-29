@@ -10,16 +10,6 @@
 - 🎨 I work on **design systems** and **package management / monorepo tooling**
 - 🎓 Bachelor's in **Computer Science** (2023 – 2027, ongoing)
 
-<h3 align="left">Featured Project:</h3>
-
-**[🏰 clash-timers](https://github.com/Kuswaa/clash-timers)**: Android home screen widget for Clash of Clans builder, lab and pet timers. Works offline, with no internet permission. Unofficial fan project.
-
-[![Stars](https://img.shields.io/github/stars/Kuswaa/clash-timers?style=flat&logo=github&label=Stars)](https://github.com/Kuswaa/clash-timers/stargazers)
-[![Forks](https://img.shields.io/github/forks/Kuswaa/clash-timers?style=flat&logo=github&label=Forks)](https://github.com/Kuswaa/clash-timers/forks)
-![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)
-![Android](https://img.shields.io/badge/Android-34A853?style=flat&logo=android&logoColor=white)
-![License](https://img.shields.io/github/license/Kuswaa/clash-timers?style=flat)
-
 <h3 align="left">Connect with me:</h3>
 <p align="left">
   <a href="mailto:kuswatulkaaba@gmail.com" title="Email"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="gmail" height="32" width="32" /></a>&nbsp;&nbsp;
@@ -57,3 +47,20 @@
   <img src="https://cdn.simpleicons.org/vercel/000000/ffffff" alt="Vercel" title="Vercel" width="40" height="40" />
   <img src="https://cdn.simpleicons.org/cloudinary/3448C5" alt="Cloudinary" title="Cloudinary" width="40" height="40" />
 </p>
+
+<h3 align="left">Featured Project:</h3>
+<table>
+  <tr>
+    <td width="600">
+      <h3><a href="https://github.com/Kuswaa/clash-timers">clash-timers</a></h3>
+      <p>Android home screen widget for Clash of Clans builder, lab and pet timers. Works offline, with no internet permission. Unofficial fan project.</p>
+      <p>
+        <a href="https://github.com/Kuswaa/clash-timers/stargazers"><img src="https://img.shields.io/github/stars/Kuswaa/clash-timers?style=for-the-badge&logo=github&label=Stars" alt="Stars" /></a>
+        <a href="https://github.com/Kuswaa/clash-timers/forks"><img src="https://img.shields.io/github/forks/Kuswaa/clash-timers?style=for-the-badge&logo=github&label=Forks" alt="Forks" /></a>
+        <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+        <img src="https://img.shields.io/badge/Android-34A853?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
+        <img src="https://img.shields.io/github/license/Kuswaa/clash-timers?style=for-the-badge" alt="License" />
+      </p>
+    </td>
+  </tr>
+</table>
