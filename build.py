@@ -139,8 +139,6 @@ def about(theme):
         y += 28
         spans = "".join(f'<tspan class="{cls}">{t(s)}</tspan>' if cls else t(s) for s, cls in parts)
         out.append(f'<text x="{x}" y="{y}"><tspan class="accent">&#x203A; </tspan>{spans}</text>')
-    out.append(f'<text x="{WIDTH - PAD}" y="{BAR + 46}" text-anchor="end" class="muted" font-size="13">'
-               f'<tspan class="accent">&#x2316;</tspan> Bahawalpur, Pakistan</text>')
     out.append("</svg>\n")
     return "\n".join(out)
 
