@@ -22,5 +22,4 @@ text { fill: #e6edf3; white-space: pre; }
 <text x="36" y="216"><tspan class="accent">&#x203A; </tspan>I build software across the stack: <tspan class="key">web frontends</tspan>, <tspan class="key">backend services</tspan> and <tspan class="key">Android apps</tspan></text>
 <text x="36" y="244"><tspan class="accent">&#x203A; </tspan>I work on <tspan class="key">design systems</tspan> and <tspan class="key">package management / monorepo tooling</tspan></text>
 <text x="36" y="272"><tspan class="accent">&#x203A; </tspan>Bachelor's in <tspan class="key">Computer Science</tspan><tspan class="muted">  (2023 - 2027, ongoing)</tspan></text>
-<text x="949" y="82" text-anchor="end" class="muted" font-size="13"><tspan class="accent">&#x2316;</tspan> Bahawalpur, Pakistan</text>
 </svg>
