@@ -27,7 +27,7 @@ text { fill: #1f2328; white-space: pre; }
 <rect x="516" y="206" width="75" height="28" rx="14.0" fill="#ddf4ff" stroke="#b6e3ff"/><text x="530" y="224.5" font-size="13" textLength="47" lengthAdjust="spacing"><tspan class="topic">kotlin</tspan></text>
 <rect x="600" y="206" width="75" height="28" rx="14.0" fill="#ddf4ff" stroke="#b6e3ff"/><text x="614" y="224.5" font-size="13" textLength="47" lengthAdjust="spacing"><tspan class="topic">widget</tspan></text>
 <line x1="735" y1="60" x2="735" y2="238" stroke="#d0d7de"/>
-<text x="810" y="151.0" font-size="40" font-weight="700" text-anchor="middle" class="value">57</text>
+<text x="810" y="151.0" font-size="40" font-weight="700" text-anchor="middle" class="value">58</text>
 <text x="810" y="177.0" font-size="13" text-anchor="middle"><tspan class="accent">★</tspan><tspan class="muted"> stars</tspan></text>
 <text x="910" y="151.0" font-size="40" font-weight="700" text-anchor="middle" class="value">13</text>
 <text x="910" y="177.0" font-size="13" text-anchor="middle"><tspan class="accent">⑂</tspan><tspan class="muted"> forks</tspan></text>
